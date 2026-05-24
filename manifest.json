@@ -10,7 +10,12 @@
     "48": "icons/icon48.png",
     "128": "icons/icon128.png"
   },
-
+  "web_accessible_resources": [
+    {
+      "resources": ["icons/*.png", "icons/*.svg"],
+      "matches": ["<all_urls>"]
+    }
+  ],
   "action": {
     "default_popup": "popup.html",
     "default_icon": {
@@ -20,7 +25,6 @@
       "128": "icons/icon128.png"
     }
   },
-
   "permissions": [
     "activeTab",
     "downloads",

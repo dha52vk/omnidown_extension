@@ -53,6 +53,99 @@
     .item-info .desc { color: #94a3b8; font-size: 11px; margin-top: 4px; }
     .btn-download { background: #334155; color: var(--text-white); padding: 6px 12px; border-radius: 6px; text-decoration: none; font-size: 12px; font-weight: bold; transition: 0.2s; }
     .btn-download:hover { background: var(--accent); color: var(--bg-main); }
+    
+    /* ==========================================
+      HIỆU ỨNG LOGO TRƯỢT NGANG (MARQUEE)
+      ========================================== */
+    .marquee-wrapper {
+      width: 100%;
+      overflow: hidden;
+      margin: 15px 0;
+      position: relative;
+      /* Tạo hiệu ứng mờ dần ở 2 cạnh trái phải */
+      -webkit-mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+      mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+    }
+
+    .supported-platform-track {
+      display: flex;
+      width: max-content;
+      animation: scroll-left 35s linear infinite; /* Tốc độ trượt 35s */
+    }
+
+    .supported-platform-track:hover {
+      animation-play-state: paused; /* Dừng trượt khi chỉ chuột vào */
+    }
+
+    .supported-platform-group {
+      display: flex;
+      gap: 12px;
+      padding-right: 12px;
+    }
+
+    .supported-platform-item {
+      display: inline-flex;
+      text-decoration: none;
+      cursor: default; /* Không hiện con trỏ tay vì đã khóa click */
+    }
+
+    .supported-platform-logo {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+      transition: transform 0.2s ease;
+    }
+
+    .supported-platform-item:hover .supported-platform-logo {
+      transform: scale(1.15); /* Phóng to nhẹ khi trỏ vào */
+    }
+
+    .supported-platform-logo svg, 
+    .supported-platform-image {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+      object-fit: contain;
+    }
+
+    /* Ẩn chữ đi để dải logo trông gọn gàng, tinh tế */
+    .supported-platform-tooltip, 
+    .supported-platform-text {
+      display: none !important; 
+    }
+
+    @keyframes scroll-left {
+      0% { transform: translateX(0); }
+      /* Cuộn chính xác 50% (độ rộng của 1 group) để lặp vô tận */
+      100% { transform: translateX(-50%); } 
+    }
+    .platform-icon, .platform-svg {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%; /* Bo tròn */
+        object-fit: cover;
+        background: #f0f0f0; /* Nền xám nhạt cho icon trong suốt */
+        padding: 3px;       /* Tạo khoảng cách viền */
+        border: 1px solid #ddd;
+        transition: transform 0.3s;
+    }
+
+    .platform-icon:hover, .platform-svg:hover {
+        transform: scale(1.2);
+    }
+
+    .marquee-wrapper {
+        margin: 10px 0;
+        width: 100%;
+        overflow: hidden;
+        /* Xóa nền nếu bị lem */
+        background: transparent; 
+    }
   </style>
 </head>
 <body>
@@ -64,6 +157,114 @@
     <input type="text" id="urlInput" class="input-box" placeholder="Đang lấy link..." required>
     <button type="submit" id="submitBtn" class="btn-submit">TẢI XUỐNG</button>
   </form>
+
+  <div class="marquee-wrapper">
+  <div class="supported-platform-track">
+
+    <!-- GROUP 1 -->
+    <div class="supported-platform-group">
+      <a class="supported-platform-item" title="YouTube">
+        <img src="icons/platforms/youtube.svg" class="platform-icon">
+      </a>
+
+      <a class="supported-platform-item" title="TikTok">
+        <img src="icons/platforms/tiktok.svg" class="platform-icon">
+      </a>
+
+      <a class="supported-platform-item" title="Facebook">
+        <img src="icons/platforms/facebook.svg" class="platform-icon">
+      </a>
+
+      <a class="supported-platform-item" title="Instagram">
+        <img src="icons/platforms/instagram.svg" class="platform-icon">
+      </a>
+
+      <a class="supported-platform-item" title="Telegram">
+        <img src="icons/platforms/telegram.svg" class="platform-icon">
+      </a>
+
+      <a class="supported-platform-item" title="Reddit">
+        <img src="icons/platforms/reddit.svg" class="platform-icon">
+      </a>
+
+      <a class="supported-platform-item" title="Pinterest">
+        <img src="icons/platforms/pinterest.svg" class="platform-icon">
+      </a>
+
+      <a class="supported-platform-item" title="SoundCloud">
+        <img src="icons/platforms/soundcloud.svg" class="platform-icon">
+      </a>
+
+      <a class="supported-platform-item" title="Bilibili">
+        <img src="icons/platforms/bilibili.svg" class="platform-icon">
+      </a>
+
+      <a class="supported-platform-item" title="Apple">
+        <img src="icons/platforms/apple.png" class="platform-icon">
+      </a>
+
+      <a class="supported-platform-item" title="Twitch">
+        <img src="icons/platforms/twitch.png" class="platform-icon">
+      </a>
+
+      <a class="supported-platform-item" title="Zing MP3">
+        <img src="icons/platforms/zingmp3.png" class="platform-icon">
+      </a>
+    </div>
+
+    <!-- GROUP 2 -->
+    <div class="supported-platform-group" aria-hidden="true">
+      <a class="supported-platform-item" title="YouTube">
+        <img src="icons/platforms/youtube.svg" class="platform-icon">
+      </a>
+
+      <a class="supported-platform-item" title="TikTok">
+        <img src="icons/platforms/tiktok.svg" class="platform-icon">
+      </a>
+
+      <a class="supported-platform-item" title="Facebook">
+        <img src="icons/platforms/facebook.svg" class="platform-icon">
+      </a>
+
+      <a class="supported-platform-item" title="Instagram">
+        <img src="icons/platforms/instagram.svg" class="platform-icon">
+      </a>
+
+      <a class="supported-platform-item" title="Telegram">
+        <img src="icons/platforms/telegram.svg" class="platform-icon">
+      </a>
+
+      <a class="supported-platform-item" title="Reddit">
+        <img src="icons/platforms/reddit.svg" class="platform-icon">
+      </a>
+
+      <a class="supported-platform-item" title="Pinterest">
+        <img src="icons/platforms/pinterest.svg" class="platform-icon">
+      </a>
+
+      <a class="supported-platform-item" title="SoundCloud">
+        <img src="icons/platforms/soundcloud.svg" class="platform-icon">
+      </a>
+
+      <a class="supported-platform-item" title="Bilibili">
+        <img src="icons/platforms/bilibili.svg" class="platform-icon">
+      </a>
+
+      <a class="supported-platform-item" title="Apple">
+        <img src="icons/platforms/apple.png" class="platform-icon">
+      </a>
+
+      <a class="supported-platform-item" title="Twitch">
+        <img src="icons/platforms/twitch.png" class="platform-icon">
+      </a>
+
+      <a class="supported-platform-item" title="Zing MP3">
+        <img src="icons/platforms/zingmp3.png" class="platform-icon">
+      </a>
+    </div>
+
+  </div>
+</div>
 
   <div id="resultContainer" class="result-container">
     <div class="result-title">Kết quả trích xuất:</div>
